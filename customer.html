@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+       .logoh{
+        max-width: 50%;
+        display: flex;
+
+       }
+       .logoh .logo{
+        width: 75px;
+       }
+       a img{
+        width: 50px;
+        margin-top: 16px;
+       }
+    </style>
+</head>
+<body>
+<header class="header">
+    <div class="logoh">
+        <img src="logo.png" alt="logo"  class="logo">
+        <a href=""><img src="homeicon.png" alt="" srcset=""></a>
+    </div>
+        
+</header>
+
+<h1 class="confirmtxt" style="margin-top: 100px;text-align: center;text-transform:none;">Your are successfully enrolled with us !</h1>
+
+    
+
+<?php
+    $res = false ;
+    if(isset($_POST['firstname'])){
+    $server = "localhost";
+    $username = "root";
+    $password= "";
+    
+    $conn = mysqli_connect($server,$username,$password);
+    
+    if(!$conn)
+    {
+        die("Connection to database failed due to ". mysqli_connect_error());
+    }
+    $firstname= $_POST['firstname'];
+    $lastname= $_POST['lastname'];
+    $email= $_POST['email'];
+    $contact= $_POST['contact'];
+    $age= $_POST['age'];
+    $bmi= $_POST['bmi'];
+    $gender= $_POST['gender'];
+    $address= $_POST['address'];
+
+    $sql = "INSERT INTO `gym`.`customer` (`firstname`, `lastname`, `email`, `contact`, `age`, `bmi`,`gender`, `address`) VALUES ('$firstname', '$lastname', '$email', '$contact', '$age', '$bmi','$gender','$address');";
+    
+    if(mysqli_query($conn,$sql))
+    {
+        $res = true;
+    }
+    else{
+        echo "Record not inserted";
+    }
+    $conn->close();
+    }
+        
+    ?> 
+       
+</body>
+</html>
+
+
